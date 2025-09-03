@@ -29,5 +29,9 @@ namespace FinalTaskSessionForEF.Data.Models
         [Required]
         public int Capacity { get; set; }
 
+        #region Each schedule links a Course, Instructor, and Classroom
+        public ICollection<CourseSchedule> CourseSchedules { get; set; } = new HashSet<CourseSchedule>();
+        #endregion
+
     }
 }

@@ -41,9 +41,18 @@ namespace FinalTaskSessionForEF.Data.Models
         [Column(TypeName = "date")]
         public DateTime HireDate { get; set; }
 
-        //•	DepartmentId(FK → Departments).
+      
         #region One Instructor can be Head of a Department. //???????????
         public Department? Manage { get; set; }
+        #endregion
+        #region Each schedule links a Course, Instructor, and Classroom
+        public ICollection<CourseSchedule> CourseSchedules { get; set; } = new HashSet<CourseSchedule>();
+        #endregion
+        //•	DepartmentId(FK → Departments).
+        #region  One Instructor belongs to one Department have many Instructor..
+        [ForeignKey(nameof(Department))]
+        public int DepartmentId { get; set; }
+        public Department Department { get; set; }
         #endregion
     }
 }

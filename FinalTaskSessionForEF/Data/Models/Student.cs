@@ -58,5 +58,11 @@ namespace FinalTaskSessionForEF.Data.Models
         #region A Student can borrow many Books.
         public ICollection<BookLoans> BookLoans { get; set; } = new HashSet<BookLoans>();
         #endregion
+        #region A Student gets one result per Exam.
+        public ICollection<ExamResults> ExamResults { get; set; } = new HashSet<ExamResults>();
+        #endregion
+        #region A Students Take Assignments.
+        public ICollection<Submission> Submissions { get; set; } = new HashSet<Submission>();
+        #endregion
     }
 }

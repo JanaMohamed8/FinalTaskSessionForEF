@@ -15,13 +15,18 @@ namespace FinalTaskSessionForEF.Data.Models
         [Key]
         public int ExamResultId { get; set; }
 
-
-        //•	ExamId(FK → Exams).
-        //•	StudentId(FK → Students).
-
         // •	Score(decimal(5,2), required).
         [Required]
         [Column(TypeName = "decimal(5,2)")]
         public decimal Score { get; set; }
+        //•	ExamId(FK → Exams).
+        //•	StudentId(FK → Students).
+        [ForeignKey(nameof(Student))]
+        public int StudentId { get; set; }
+        [ForeignKey(nameof(Exam))]
+        public int ExamId { get; set; }
+        public Student Student { get; set; }
+        public Exam Exam { get; set; }
+
     }
 }

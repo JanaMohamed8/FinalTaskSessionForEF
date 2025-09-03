@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace FinalTaskSessionForEF.Data.Models
 {
-    internal class Libraries
+    public class Libraries
     {
         //        •	LibraryId(PK, int, identity).
         [Key]
@@ -21,6 +21,11 @@ namespace FinalTaskSessionForEF.Data.Models
         [MaxLength(200, ErrorMessage = "Location Must Be Less Than 200 char")]
         [Required]
         public string Location { get; set; } = null!;
+
+        #region A Book belongs to one Library.
+     
+        public ICollection<Books> Books { get; set; } = new HashSet<Books>();
+        #endregion
 
     }
 }

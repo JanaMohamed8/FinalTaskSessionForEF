@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Security.Principal;
 using System.Text;
@@ -26,9 +27,15 @@ namespace FinalTaskSessionForEF.Data.Models
         [Required]
         public string ISBN { get; set; } = null!;
 
-        //•	LibraryId(FK → Libraries).
+       
         #region A Student can borrow many Books.
         public ICollection<BookLoans> BookLoans { get; set; } = new HashSet<BookLoans>();
+        #endregion
+        //LibraryId(FK → Libraries).
+        #region A Book belongs to one Library.
+        [ForeignKey(nameof(Libraries))]
+        public int LibraryId { get; set; }
+        public Libraries Libraries { get; set; } = null!;
         #endregion
 
     }

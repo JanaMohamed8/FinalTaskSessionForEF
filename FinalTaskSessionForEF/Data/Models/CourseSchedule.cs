@@ -15,10 +15,6 @@ namespace FinalTaskSessionForEF.Data.Models
         [Key]
         public int ScheduleId { get; set; }
 
-        //•	CourseId(FK → Courses).
-        //•	InstructorId(FK → Instructors).
-        //•	ClassroomId(FK → Classrooms).
-
 
         //•	DayOfWeek(nvarchar(20), required).
         [MaxLength(20, ErrorMessage = "DayOfWeek Must Be Less Than 20 char")]
@@ -33,6 +29,25 @@ namespace FinalTaskSessionForEF.Data.Models
         [Required]
         [Column(TypeName = "time")]
         public TimeOnly EndTime { get; set; }
+
+
+        //•	CourseId(FK → Courses).
+        //•	InstructorId(FK → Instructors).
+        //•	ClassroomId(FK → Classrooms).
+
+       
+        [ForeignKey(nameof(Course))]
+        public int CourseId { get; set; }
+        public Course Course { get; set; }
+
+
+        [ForeignKey(nameof(Instructor))]
+        public int InstructorId { get; set; }
+        public Instructor Instructor { get; set; }
+
+        [ForeignKey(nameof(Classroom))]
+        public int ClassroomId { get; set; }
+        public Classroom Classroom { get; set; }
 
     }
 }

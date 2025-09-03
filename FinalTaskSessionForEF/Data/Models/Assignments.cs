@@ -31,6 +31,11 @@ namespace FinalTaskSessionForEF.Data.Models
         [Required]
         [Column(TypeName = "datetime")]
         public DateTime DueDate { get; set; }
-
+        #region A Students Take Assignments.
+        public ICollection<Submission> Submissions { get; set; } = new HashSet<Submission>();
+        #endregion
+        #region Assignment belong to a Course and course have many assignments. 
+        public Course Course { get; set; } = null!;
+        #endregion
     }
 }

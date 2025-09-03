@@ -16,9 +16,6 @@ namespace FinalTaskSessionForEF.Data.Models
         public int ExamId { get; set; }
 
 
-        //•	CourseId(FK → Courses).
-
-
         //•	ExamDate(datetime, required).
         [Required]
         [Column(TypeName = "datetime")]
@@ -29,5 +26,14 @@ namespace FinalTaskSessionForEF.Data.Models
         [Required]
         [MaxLength(50, ErrorMessage = "Type Must Be Less Than 50 char")]
         public string Type { get; set; } = null!;
+        #region A Student gets one result per Exam.
+        public ICollection<ExamResults> ExamResults { get; set; } = new HashSet<ExamResults>();
+        #endregion
+        #region Exams have one course course have many exam.
+        //•	CourseId(FK → Courses).
+        [ForeignKey(nameof(Course))]
+        public int CourseId { get; set; }
+        public Course Course { get; set; }
+        #endregion
     }
 }

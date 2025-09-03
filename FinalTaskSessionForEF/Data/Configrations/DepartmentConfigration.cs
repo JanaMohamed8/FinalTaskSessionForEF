@@ -15,9 +15,11 @@ namespace FinalTaskSessionForEF.Data.Configrations
         public void Configure(EntityTypeBuilder<Department> builder)
         {
             builder.HasIndex(x => x.Name).IsUnique();
-          builder.HasOne(d => d.HeadOfDepartment)
+              builder.HasOne(d => d.HeadOfDepartment)
                 .WithOne(i => i.Manage)
-                .HasForeignKey<Department>(d => d.HeadOfDepartmentId);
+                .HasForeignKey<Department>(d => d.HeadOfDepartmentId)       
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

@@ -30,6 +30,9 @@ namespace FinalTaskSessionForEF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AssignmentId"));
 
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
@@ -42,6 +45,8 @@ namespace FinalTaskSessionForEF.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.HasKey("AssignmentId");
+
+                    b.HasIndex("CourseId");
 
                     b.ToTable("Assignments");
                 });
@@ -93,6 +98,9 @@ namespace FinalTaskSessionForEF.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<int>("LibraryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -102,6 +110,8 @@ namespace FinalTaskSessionForEF.Migrations
 
                     b.HasIndex("ISBN")
                         .IsUnique();
+
+                    b.HasIndex("LibraryId");
 
                     b.ToTable("Books");
                 });
@@ -146,12 +156,17 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Property<int>("Credits")
                         .HasColumnType("int");
 
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
                     b.HasKey("CourseId");
+
+                    b.HasIndex("DepartmentId");
 
                     b.ToTable("Courses", t =>
                         {
@@ -167,6 +182,12 @@ namespace FinalTaskSessionForEF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ScheduleId"));
 
+                    b.Property<int>("ClassroomId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
                     b.Property<string>("DayOfWeek")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -175,10 +196,19 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Property<TimeOnly>("EndTime")
                         .HasColumnType("time");
 
+                    b.Property<int>("InstructorId")
+                        .HasColumnType("int");
+
                     b.Property<TimeOnly>("StartTime")
                         .HasColumnType("time");
 
                     b.HasKey("ScheduleId");
+
+                    b.HasIndex("ClassroomId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("InstructorId");
 
                     b.ToTable("CourseSchedules");
                 });
@@ -248,6 +278,9 @@ namespace FinalTaskSessionForEF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ExamId"));
 
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("ExamDate")
                         .HasColumnType("datetime");
 
@@ -257,6 +290,8 @@ namespace FinalTaskSessionForEF.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("ExamId");
+
+                    b.HasIndex("CourseId");
 
                     b.ToTable("Exams", t =>
                         {
@@ -272,10 +307,20 @@ namespace FinalTaskSessionForEF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ExamResultId"));
 
+                    b.Property<int>("ExamId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Score")
                         .HasColumnType("decimal(5,2)");
 
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
                     b.HasKey("ExamResultId");
+
+                    b.HasIndex("ExamId");
+
+                    b.HasIndex("StudentId");
 
                     b.ToTable("ExamResults");
                 });
@@ -287,6 +332,9 @@ namespace FinalTaskSessionForEF.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InstructorId"));
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -306,6 +354,8 @@ namespace FinalTaskSessionForEF.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("InstructorId");
+
+                    b.HasIndex("DepartmentId");
 
                     b.HasIndex("Email")
                         .IsUnique();
@@ -386,15 +436,36 @@ namespace FinalTaskSessionForEF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SubmissionId"));
 
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("int");
+
                     b.Property<decimal?>("Grade")
                         .HasColumnType("decimal(5,2)");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("SubmissionDate")
                         .HasColumnType("datetime");
 
                     b.HasKey("SubmissionId");
 
+                    b.HasIndex("AssignmentId");
+
+                    b.HasIndex("StudentId");
+
                     b.ToTable("Submissions");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Assignments", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Course", "Course")
+                        .WithMany("Assignments")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
                 });
 
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.BookLoans", b =>
@@ -416,12 +487,61 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Books", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Libraries", "Libraries")
+                        .WithMany("Books")
+                        .HasForeignKey("LibraryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Libraries");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Course", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Department", "Department")
+                        .WithMany("Courses")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.CourseSchedule", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Classroom", "Classroom")
+                        .WithMany("CourseSchedules")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Course", "Course")
+                        .WithMany("CourseSchedules")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Instructor", "Instructor")
+                        .WithMany("CourseSchedules")
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Instructor");
+                });
+
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Department", b =>
                 {
                     b.HasOne("FinalTaskSessionForEF.Data.Models.Instructor", "HeadOfDepartment")
                         .WithOne("Manage")
                         .HasForeignKey("FinalTaskSessionForEF.Data.Models.Department", "HeadOfDepartmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("HeadOfDepartment");
@@ -446,6 +566,47 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Exam", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Course", "Course")
+                        .WithMany("Exam")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.ExamResults", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Exam", "Exam")
+                        .WithMany("ExamResults")
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Student", "Student")
+                        .WithMany("ExamResults")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exam");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Instructor", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Department", "Department")
+                        .WithMany("Instructors")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Student", b =>
                 {
                     b.HasOne("FinalTaskSessionForEF.Data.Models.Department", "BelongTo")
@@ -457,24 +618,75 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Navigation("BelongTo");
                 });
 
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Submission", b =>
+                {
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Assignments", "Assignment")
+                        .WithMany("Submissions")
+                        .HasForeignKey("AssignmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinalTaskSessionForEF.Data.Models.Student", "Student")
+                        .WithMany("Submissions")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Assignment");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Assignments", b =>
+                {
+                    b.Navigation("Submissions");
+                });
+
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Books", b =>
                 {
                     b.Navigation("BookLoans");
                 });
 
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Classroom", b =>
+                {
+                    b.Navigation("CourseSchedules");
+                });
+
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Course", b =>
                 {
+                    b.Navigation("Assignments");
+
+                    b.Navigation("CourseSchedules");
+
                     b.Navigation("Enrollments");
+
+                    b.Navigation("Exam");
                 });
 
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Department", b =>
                 {
+                    b.Navigation("Courses");
+
+                    b.Navigation("Instructors");
+
                     b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Exam", b =>
+                {
+                    b.Navigation("ExamResults");
                 });
 
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Instructor", b =>
                 {
+                    b.Navigation("CourseSchedules");
+
                     b.Navigation("Manage");
+                });
+
+            modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Libraries", b =>
+                {
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("FinalTaskSessionForEF.Data.Models.Student", b =>
@@ -482,6 +694,10 @@ namespace FinalTaskSessionForEF.Migrations
                     b.Navigation("BookLoans");
 
                     b.Navigation("Enrollments");
+
+                    b.Navigation("ExamResults");
+
+                    b.Navigation("Submissions");
                 });
 #pragma warning restore 612, 618
         }

@@ -41,6 +41,12 @@ namespace FinalTaskSessionForEF.Data.Models
         public Instructor? HeadOfDepartment { get; set; }
         #endregion
 
+        #region One Instructor belongs to one Department have many Instructor.
+        public ICollection<Instructor> Instructors { get; set; } = new HashSet<Instructor>();
+        #endregion
 
+        #region One Course belongs to one Department have many courses.
+        public ICollection<Course> Courses { get; set; } = new HashSet<Course>();
+        #endregion
     }
 }
