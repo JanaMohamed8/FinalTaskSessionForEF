@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Security.Principal;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FinalTaskSessionForEF.Data.Models
+{
+    public class Exam
+    {
+        //        •	ExamId(PK, int, identity).
+        [Key]
+        public int ExamId { get; set; }
+
+
+        //•	CourseId(FK → Courses).
+
+
+        //•	ExamDate(datetime, required).
+        [Required]
+        [Column(TypeName = "datetime")]
+        public DateTime ExamDate { get; set; }
+
+
+        //•	Type(nvarchar(50), required: Midterm/Final).
+        [Required]
+        [MaxLength(50, ErrorMessage = "Type Must Be Less Than 50 char")]
+        public string Type { get; set; } = null!;
+    }
+}
